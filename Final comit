@@ -1,0 +1,136 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Building2, CheckCircle2, Clock, Phone, Mail, MapPin, 
+  Menu, X, Star, MessageCircle, ArrowRight, ChevronRight, HardHat, ShieldCheck
+} from 'lucide-react';
+
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 80;
+      const pos = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: pos, behavior: 'smooth' });
+    }
+  };
+
+  const navLinks = [
+    { name: 'Home', id: 'home' },
+    { name: 'Services', id: 'services' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Contact', id: 'contact' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+
+      {/* NAVBAR */}
+      <nav className={`fixed w-full z-50 ${isScrolled ? 'bg-white shadow py-3' : 'bg-slate-900/90 py-5'}`}>
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
+          <div onClick={(e)=>handleNavClick(e,'home')} className="flex items-center gap-2 cursor-pointer">
+            <Building2 className={`${isScrolled?'text-blue-900':'text-white'}`} />
+            <span className={`font-bold ${isScrolled?'text-blue-900':'text-white'}`}>GK CONSTRUCTION</span>
+          </div>
+
+          <div className="hidden md:flex gap-6">
+            {navLinks.map(l => (
+              <a key={l.id} href={`#${l.id}`} onClick={(e)=>handleNavClick(e,l.id)}
+                className={`${isScrolled?'text-gray-700':'text-white'}`}>
+                {l.name}
+              </a>
+            ))}
+          </div>
+
+          <button onClick={()=>setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X/> : <Menu/>}
+          </button>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section id="home" className="h-screen flex items-center justify-center relative">
+        <img loading="lazy"
+          src="https://images.unsplash.com/photo-1541888086425-d81bb19240f5"
+          className="absolute w-full h-full object-cover" alt="construction"/>
+        <div className="absolute inset-0 bg-black/70"></div>
+
+        <div className="relative text-center text-white px-4">
+          <h1 className="text-5xl font-bold mb-4">Building Dreams</h1>
+          <p>30+ years experience in Chennai construction</p>
+          <a href="#contact" onClick={(e)=>handleNavClick(e,'contact')}
+            className="mt-6 inline-block bg-blue-600 px-6 py-3">
+            Get Quote
+          </a>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="py-20 text-center">
+        <h2 className="text-3xl font-bold mb-10">Our Services</h2>
+        <div className="grid md:grid-cols-3 gap-6 px-4">
+          <div className="p-6 border">Residential Construction</div>
+          <div className="p-6 border">Commercial Construction</div>
+          <div className="p-6 border">Renovation</div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="py-20 text-center bg-gray-100">
+        <h2 className="text-3xl font-bold mb-10">Projects</h2>
+        <p>Showcase your real projects here</p>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-20">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10">
+
+          {/* FORM */}
+          <form 
+            action="https://formspree.io/f/YOUR_FORM_ID" 
+            method="POST"
+            className="space-y-4"
+          >
+            <input name="name" required placeholder="Name" className="w-full border p-3"/>
+            <input name="phone" required placeholder="Phone" className="w-full border p-3"/>
+            <input name="email" required placeholder="Email" className="w-full border p-3"/>
+            <textarea name="message" required placeholder="Message" className="w-full border p-3"/>
+            <button className="bg-blue-900 text-white px-6 py-3 w-full">Send</button>
+          </form>
+
+          {/* CONTACT INFO */}
+          <div>
+            <h3 className="text-xl font-bold mb-4">Contact</h3>
+            <p>📍 Chennai, Tamil Nadu</p>
+            <p>📞 +91 9884979457</p>
+            <p>✉️ gkconstruction86@gmail.com</p>
+
+            <iframe
+              src="https://www.google.com/maps?q=Chennai&output=embed"
+              className="w-full h-48 mt-4"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      {/* WHATSAPP */}
+      <a 
+        href="https://wa.me/919884979457?text=Hi%20GK%20Construction,%20I%20need%20a%20quote"
+        className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full">
+        <MessageCircle/>
+      </a>
+
+    </div>
+  );
+}
